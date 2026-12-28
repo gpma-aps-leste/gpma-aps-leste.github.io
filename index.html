@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPMA – Região de Saúde Leste</title>
+<link rel="icon" href="logo-gpma.png">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2933; background: #f4f6f9; line-height: 1.55; }
-  a { color: #33548C; }
-  header { background: #33548C; color: #fff; }
-  .topo { max-width: 1040px; margin: 0 auto; padding: 22px 24px 18px; }
+  a { color: #1d4560; }
+  header { background: #fff; color: #173049; border-bottom: 1px solid #dde3ea; }
+  .topo { max-width: 1040px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 22px; }
+  .topo img { height: 96px; width: auto; }
   .topo small { opacity: .85; font-size: 13px; }
-  .topo h1 { margin: 4px 0 2px; font-size: 26px; }
+  .topo h1 { margin: 4px 0 0; font-size: 24px; }
   .topo p { margin: 0; opacity: .9; }
-  nav { background: #284372; }
+  nav { background: #173049; }
   nav ul { max-width: 1040px; margin: 0 auto; padding: 0 16px; list-style: none; display: flex; flex-wrap: wrap; }
   nav a { display: block; color: #fff; text-decoration: none; padding: 11px 12px; font-size: 14px; }
   nav a:hover { background: rgba(255,255,255,.12); }
   main { max-width: 1040px; margin: 0 auto; padding: 8px 24px 40px; }
   section { margin-top: 28px; }
-  h2 { font-size: 20px; color: #284372; border-bottom: 2px solid #d8e0ec; padding-bottom: 6px; }
+  h2 { font-size: 20px; color: #173049; border-bottom: 2px solid #d8e0ec; padding-bottom: 6px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .card { background: #fff; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; }
   .card h3 { margin: 0 0 6px; font-size: 16px; }
   .card p { margin: 0 0 14px; font-size: 14px; flex: 1; }
-  .tag { display: inline-block; font-size: 12px; font-weight: bold; color: #284372; background: #e6edf7; border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; align-self: flex-start; }
-  .btn { display: inline-block; background: #33548C; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 5px; font-size: 14px; text-align: center; }
-  .btn.sec { background: #fff; color: #33548C; border: 1px solid #33548C; }
+  .tag { display: inline-block; font-size: 12px; font-weight: bold; color: #173049; background: #e6edf7; border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; align-self: flex-start; }
+  .btn { display: inline-block; background: #1d4560; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 5px; font-size: 14px; text-align: center; }
+  .btn.sec { background: #fff; color: #1d4560; border: 1px solid #1d4560; }
   .linha { display: grid; grid-template-columns: 140px 1fr; gap: 0; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .linha div { padding: 12px 16px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
-  .linha .dia { font-weight: bold; color: #284372; background: #f0f4fa; }
+  .linha .dia { font-weight: bold; color: #173049; background: #f0f4fa; }
   .aviso { background: #fff8e6; border-left: 4px solid #e0a800; padding: 12px 16px; border-radius: 4px; font-size: 14px; }
   footer { background: #1f2f50; color: #c9d3e3; font-size: 13px; }
   footer div { max-width: 1040px; margin: 0 auto; padding: 18px 24px; }
@@ -39,9 +41,11 @@
 
 <header>
   <div class="topo">
-    <small>Secretaria de Estado de Saúde do Distrito Federal · Região de Saúde Leste · SRSLE/DIRAPS</small>
-    <h1>GPMA</h1>
-    <p>Gerência de Planejamento, Monitoramento e Avaliação</p>
+    <img src="logo-gpma.png" alt="Logo da GPMA – Região de Saúde Leste - DF">
+    <div>
+      <small>Secretaria de Estado de Saúde do Distrito Federal · Região de Saúde Leste · SRSLE/DIRAPS</small>
+      <h1>Gerência de Planejamento, Monitoramento e Avaliação</h1>
+    </div>
   </div>
 </header>
 <nav>
