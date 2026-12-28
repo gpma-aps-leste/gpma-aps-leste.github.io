@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia rápido das GSAP – GPMA Região de Saúde Leste</title>
+<link rel="icon" href="logo-gpma.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2933; background: #f4f6f9; line-height: 1.55; }
+  a { color: #1d4560; }
+  header { background: #fff; color: #173049; border-bottom: 1px solid #dde3ea; }
+  .topo { max-width: 1040px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 22px; }
+  .topo img { height: 96px; width: auto; }
+  .topo small { opacity: .85; font-size: 13px; }
+  .topo h1 { margin: 0; font-size: 24px; }
+  .topo .sub-dir { margin: 4px 0 0; font-size: 16px; color: #4a6075; opacity: 1; }
+  .topo p { margin: 0; opacity: .9; }
+  nav { background: #173049; }
+  nav ul { max-width: 1040px; margin: 0 auto; padding: 0 16px; list-style: none; display: flex; flex-wrap: wrap; }
+  nav a { display: block; color: #fff; text-decoration: none; padding: 11px 12px; font-size: 14px; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 24px 40px; }
+  section { margin-top: 28px; }
+  h2 { font-size: 20px; color: #173049; border-bottom: 2px solid #d8e0ec; padding-bottom: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0 0 14px; font-size: 14px; flex: 1; }
+  .tag { display: inline-block; font-size: 12px; font-weight: bold; color: #173049; background: #e6edf7; border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; align-self: flex-start; }
+  .btn { display: inline-block; background: #1d4560; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 5px; font-size: 14px; text-align: center; }
+  .btn.sec { background: #fff; color: #1d4560; border: 1px solid #1d4560; }
+  .linha { display: grid; grid-template-columns: 140px 1fr; gap: 0; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .linha div { padding: 12px 16px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  .linha .dia { font-weight: bold; color: #173049; background: #f0f4fa; }
+  .aviso { background: #fff8e6; border-left: 4px solid #e0a800; padding: 12px 16px; border-radius: 4px; font-size: 14px; }
+  footer { background: #1f2f50; color: #c9d3e3; font-size: 13px; }
+  footer div { max-width: 1040px; margin: 0 auto; padding: 18px 24px; }
+  table.qd { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 14px; }
+  table.qd th { background: #173049; color: #fff; text-align: left; padding: 10px 14px; }
+  table.qd td { padding: 10px 14px; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+  ol.passos li, ul.lst li { margin-bottom: 6px; }
+  .check li { list-style: none; margin-left: -18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <img src="logo-gpma.png" alt="Logo da GPMA – Região de Saúde Leste - DF">
+    <div>
+      <h1>Gerência de Planejamento, Monitoramento e Avaliação</h1>
+      <p class="sub-dir">Diretoria de Atenção Primária à Saúde</p>
+      <p class="sub-dir" style="margin-top:2px">Região de Saúde Leste</p>
+    </div>
+  </div>
+</header>
+<nav>
+  <ul>
+    <li><a href="index.html">&larr; Início</a></li>
+    <li><a href="cadastro-cnes.html">Cadastro no CNES</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section>
+    <h2>Guia rápido das GSAP: o que enviar ao NCAIS</h2>
+    <p>Toda mudança de profissional na UBS precisa chegar ao NCAIS pelo SEI <strong>até o dia 15 de cada mês</strong>, no processo da rotina mensal. Mesmo sem mudanças, a GSAP envia um despacho dizendo isso.</p>
+  </section>
+
+  <section>
+    <h2>Passo a passo do mês</h2>
+    <ol class="passos">
+      <li>Confira a planilha de equipes, entre o dia 1 e o dia 15.</li>
+      <li>Anote tudo o que mudou ou está errado: chegadas, saídas, trocas de equipe, carga horária, afastamentos.</li>
+      <li>Escolha o documento certo no quadro abaixo.</li>
+      <li>Envie pelo SEI até o dia 15, em um único envio da GSAP.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Qual documento enviar?</h2>
+    <table class="qd">
+      <tr><th style="width:55%">Situação na UBS</th><th>O que enviar</th></tr>
+      <tr><td>Chegou novo profissional: residente, estagiário, voluntário, professor, Mais Médicos, TPD ou servidor nomeado (no caso do nomeado, a ficha vai juntada ao processo pessoal)</td><td><a href="ficha-cadastro.html">Ficha de Cadastro</a>, completa e assinada</td></tr>
+      <tr><td>Nomeação, remoção, permuta ou exoneração</td><td>O processo SEI pessoal do servidor, com a <a href="ficha-cadastro.html">Ficha de Cadastro</a> juntada, tramitado ao NCAIS</td></tr>
+      <tr><td>Troca de equipe ou de UBS dentro da GSAP; mudança de CH ou função; erro ou inconsistência vista na planilha de equipes</td><td><a href="formulario-mudancas.html">Formulário de Mudanças</a>, um bloco por profissional</td></tr>
+      <tr><td>Afastamento, aposentadoria, falecimento ou fim de residência, estágio ou voluntariado</td><td><a href="formulario-mudancas.html">Formulário de Mudanças</a>, com nº SEI ou DODF e as datas</td></tr>
+      <tr><td>Nada mudou no mês</td><td><a href="despacho-sem-mudancas.html">Despacho de ausência de movimentações</a></td></tr>
+    </table>
+    <p style="font-size:14px">Exceto o processo pessoal, tudo vai no processo da rotina mensal, em um único envio por GSAP. Pedidos fora desse formato voltam para correção, e o prazo continua correndo.</p>
+  </section>
+
+  <section>
+    <h2>Prazo do mês</h2>
+    <p class="aviso">Do dia 1 ao <strong>dia 15</strong> de cada mês: confira a planilha e envie. O que chegar depois fica fora da competência do CNES. Evite trocas de equipe perto do fechamento: nesse período, só com autorização excepcional da DIRAPS.</p>
+  </section>
+
+  <section>
+    <h2>Checklist mensal do gerente</h2>
+    <ul class="check">
+      <li>☐ Conferi cada equipe na planilha (nomes, funções, CH) e anotei o que mudou, inclusive saídas de residentes e estagiários.</li>
+      <li>☐ Preenchi o documento certo com matrícula, equipes de origem e destino e data da mudança.</li>
+      <li>☐ Assinei e enviei até o dia 15.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Erros que fazem o pedido voltar</h2>
+    <ul class="lst">
+      <li>Aviso por e-mail, WhatsApp ou telefone, sem documento no SEI.</li>
+      <li>Formulário sem equipe de destino ou sem data.</li>
+      <li>Ficha de Cadastro incompleta ou sem assinatura.</li>
+      <li>Um processo para cada profissional, em vez de um envio único da GSAP.</li>
+      <li>Mês sem mudanças e sem o despacho de ausência.</li>
+    </ul>
+    <p>Dúvidas? Fale com o NCAIS: <a href="mailto:ncais.leste@saude.df.gov.br">ncais.leste@saude.df.gov.br</a> ou <a href="mailto:nucaisp.leste@gmail.com">nucaisp.leste@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div>GPMA · DIRAPS · Superintendência da Região de Saúde Leste · Secretaria de Estado de Saúde do Distrito Federal</div>
+</footer>
+
+</body>
+</html>
