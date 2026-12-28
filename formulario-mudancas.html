@@ -80,7 +80,7 @@
     <strong>Como preencher</strong>
     <ol>
       <li>Um bloco por profissional. Clique em <strong>Adicionar profissional</strong> para incluir outro.</li>
-      <li>Tipo: <strong>Inclusão</strong> (entrou na UBS), <strong>Alteração</strong> (mudou equipe, UBS, CH ou função) ou <strong>Exclusão</strong> (saiu, aposentou, faleceu, fim de residência, estágio ou voluntariado).</li>
+      <li>Tipo: <strong>Inclusão</strong> (entrou na UBS), <strong>Alteração</strong> (mudou equipe, UBS, CH ou função) ou <strong>Exclusão</strong> (saiu da UBS). Na exclusão, escolha o motivo.</li>
       <li>Informe também afastamentos e qualquer erro encontrado na conferência da planilha de equipes.</li>
       <li>Clique em <strong>Gerar PDF</strong>, escolha <strong>Salvar como PDF</strong> e inclua o arquivo no processo SEI da rotina mensal, assinado pela gerência, até o dia 15.</li>
     </ol>
@@ -113,10 +113,11 @@
     <div class="grid3">
       <div class="campo"><label>Tipo <span class="req">*</span></label><select data-f="tipo" required><option value="">Selecione</option><option>Inclusão</option><option>Alteração</option><option>Exclusão</option></select></div>
       <div class="campo" style="grid-column: span 2"><label>Nome completo <span class="req">*</span></label><input type="text" data-f="nome" required></div>
+      <div class="campo motivo" style="display:none"><label>Motivo da exclusão <span class="req">*</span></label><select data-f="motivo"><option value="">Selecione</option><option>Aposentadoria</option><option>Exoneração</option><option>Demissão</option><option>Óbito</option><option>Mudança de lotação (saída para outra região ou órgão)</option><option>Cessão a outro órgão</option><option>Desligamento / fim de contrato</option><option>Fim da residência</option><option>Fim do estágio / internato</option><option>Fim do voluntariado</option><option>Fim do treinamento em serviço</option><option>Saída do Mais Médicos / Médicos pelo Brasil</option><option>Outros</option></select></div>
+      <div class="campo motivo-outro" style="display:none;grid-column: span 2"><label>Qual motivo? <span class="req">*</span></label><input type="text" data-f="motivo_outro"></div>
       <div class="campo"><label>Matrícula<span class="hint">Digite somente números</span></label><input type="text" data-f="matricula" class="mat" maxlength="8" pattern="\d{7}[\dX]"></div>
       <div class="campo"><label>CPF <span class="req">*</span><span class="hint">Digite somente números</span></label><input type="text" data-f="cpf" class="num" inputmode="numeric" maxlength="11" required pattern="\d{11}"></div>
       <div class="campo"><label>Categoria profissional <span class="req">*</span></label><input type="text" data-f="categoria" required></div>
-      <div class="campo"><label>Registro profissional<span class="hint">Ex.: COREN-DF 123456</span></label><input type="text" data-f="registro"></div>
       <div class="campo"><label>Vínculo <span class="req">*</span></label><select data-f="vinculo" required><option value="">Selecione</option><option>Servidor efetivo</option><option>Contrato temporário</option><option>Residente</option><option>Mais Médicos / Médicos pelo Brasil</option><option>Estagiário / interno</option><option>Professor</option><option>Voluntário</option><option>Treinamento em serviço</option><option>Cedido de outro órgão</option><option>Outro</option></select></div>
       <div class="campo"><label>Carga horária (horas) <span class="req">*</span></label><input type="number" data-f="ch" min="1" max="60" required></div>
       <div class="campo"><label>UBS de origem<span class="hint">Na inclusão, deixe em branco</span></label><input type="text" data-f="ubs_origem"></div>
@@ -149,6 +150,10 @@
   }
   function regraTipo(b) {
     var t = b.querySelector('[data-f=tipo]').value;
+    var exc = t === 'Exclusão', mo = b.querySelector('[data-f=motivo]'), out = b.querySelector('[data-f=motivo_outro]');
+    b.querySelector('.motivo').style.display = exc ? '' : 'none'; mo.required = exc; if (!exc) mo.value = '';
+    var outro = exc && mo.value === 'Outros';
+    b.querySelector('.motivo-outro').style.display = outro ? '' : 'none'; out.required = outro; if (!outro) out.value = '';
     b.querySelector('[data-f=ubs_origem]').required = (t === 'Alteração' || t === 'Exclusão');
     b.querySelector('[data-f=eq_origem]').required = (t === 'Alteração' || t === 'Exclusão');
     b.querySelector('[data-f=ubs_destino]').required = (t === 'Alteração' || t === 'Inclusão');
@@ -163,6 +168,7 @@
     var b = tpl.content.firstElementChild.cloneNode(true);
     b.querySelector('.rem').addEventListener('click', function () { b.remove(); renumera(); });
     b.querySelector('[data-f=tipo]').addEventListener('change', function () { regraTipo(b); });
+    b.querySelector('[data-f=motivo]').addEventListener('change', function () { regraTipo(b); });
     lista.appendChild(b); renumera(); return b;
   }
   document.getElementById('add').addEventListener('click', function () { adiciona().querySelector('select').focus(); });
@@ -182,12 +188,12 @@
 
   function monta() {
     var comp = compVal().split('-');
-    var cols = ['Tipo', 'Nome', 'Matrícula', 'CPF', 'Categoria', 'Registro prof.', 'Vínculo', 'CH', 'UBS e equipe de origem (INE)', 'UBS e equipe de destino (INE)', 'Data da mudança', 'Nº SEI / DODF', 'Afastamento', 'Observação'];
+    var cols = ['Tipo', 'Nome', 'Matrícula', 'CPF', 'Categoria', 'Vínculo', 'CH', 'UBS e equipe de origem (INE)', 'UBS e equipe de destino (INE)', 'Data da mudança', 'Nº SEI / DODF', 'Afastamento', 'Motivo da exclusão', 'Observação'];
     var linhas = Array.prototype.map.call(lista.querySelectorAll('.prof'), function (b) {
       var orig = [g(b, 'ubs_origem'), g(b, 'eq_origem')].filter(Boolean).join(', ');
       var dest = [g(b, 'ubs_destino'), g(b, 'eq_destino')].filter(Boolean).join(', ');
       var af = g(b, 'af_ini') ? dt(g(b, 'af_ini')) + (g(b, 'af_fim') ? ' a ' + dt(g(b, 'af_fim')) : ' (sem fim)') : '';
-      var v = [g(b, 'tipo'), g(b, 'nome').toUpperCase(), g(b, 'matricula'), g(b, 'cpf'), g(b, 'categoria'), g(b, 'registro'), g(b, 'vinculo'), g(b, 'ch') + 'h', orig, dest, dt(g(b, 'data')), g(b, 'sei'), af, g(b, 'obs')];
+      var v = [g(b, 'tipo'), g(b, 'nome').toUpperCase(), g(b, 'matricula'), g(b, 'cpf'), g(b, 'categoria'), g(b, 'vinculo'), g(b, 'ch') + 'h', orig, dest, dt(g(b, 'data')), g(b, 'sei'), af, g(b, 'motivo') === 'Outros' ? 'Outros: ' + g(b, 'motivo_outro') : g(b, 'motivo'), g(b, 'obs')];
       return '<tr>' + v.map(function (x) { return '<td>' + esc(ou(x)) + '</td>'; }).join('') + '</tr>';
     }).join('');
     document.getElementById('ficha').innerHTML =
