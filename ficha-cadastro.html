@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Cadastro de Profissional no CNES - APS Região Leste</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222; background: #f3f5f8; margin: 0; }
+  .wrap { max-width: 880px; margin: 24px auto; background: #fff; padding: 28px 32px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .org { font-size: 12px; color: #666; }
+  h1 { font-size: 20px; text-align: center; margin: 6px 0 2px; }
+  .sub { text-align: center; color: #444; margin: 0 0 18px; }
+  .aviso { background: #eef3fb; border-left: 4px solid #33548C; padding: 10px 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.55; }
+  .aviso ol { margin: 6px 0 0 18px; padding: 0; }
+  fieldset { border: 1px solid #d5dbe5; border-radius: 6px; margin: 0 0 18px; padding: 12px 16px 6px; }
+  legend { font-weight: bold; color: #33548C; padding: 0 6px; font-size: 15px; }
+  .nota { font-size: 12.5px; color: #555; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+  .req { color: #c0392b; }
+  .hint { display: block; font-weight: normal; color: #777; font-size: 12px; margin-top: 2px; }
+  select, input[type=text], input[type=date], input[type=email], input[type=tel], input[type=number] {
+    width: 100%; padding: 7px 9px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; font-family: inherit; }
+  .tocado:invalid { border-color: #c0392b; background: #fff6f5; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 2px; }
+  .opcoes label { font-weight: normal; display: inline-flex; align-items: center; gap: 5px; margin: 0; }
+  .grupo-erro { outline: 1px solid #c0392b; outline-offset: 4px; border-radius: 3px; }
+  .campo { margin-bottom: 8px; }
+  .cond { display: none; }
+  .caixa { border: 1px dashed #c9d2e0; border-radius: 6px; padding: 10px 12px; margin: 6px 0 10px; }
+  .caixa h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .acoes { text-align: center; margin-top: 10px; }
+  button { background: #33548C; color: #fff; border: 0; padding: 12px 26px; font-size: 15px; border-radius: 5px; cursor: pointer; }
+  button.sec { background: #fff; color: #33548C; border: 1px solid #33548C; margin-left: 8px; }
+  #erro { color: #c0392b; text-align: center; margin-top: 10px; display: none; }
+  #ficha { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 14mm 13mm; }
+    body { background: #fff; font-size: 9.5pt; }
+    .wrap { display: none; }
+    #ficha { display: block; }
+  }
+  #ficha .org { font-size: 8.5pt; color: #555; }
+  #ficha h2 { text-align: center; font-size: 13.5pt; margin: 4px 0 0; }
+  #ficha .sub { font-size: 9.5pt; margin: 0 0 8px; text-align: center; }
+  #ficha .bloco { font-weight: bold; color: #33548C; font-size: 10pt; margin: 9px 0 3px; }
+  #ficha table { width: 100%; border-collapse: collapse; font-size: 9pt; page-break-inside: avoid; }
+  #ficha td { border: 1px solid #999; padding: 3px 6px; vertical-align: top; }
+  #ficha td.k { background: #f2f2f2; font-weight: bold; width: 42%; }
+  #ficha .decl { font-size: 9pt; margin-top: 10px; line-height: 1.45; page-break-inside: avoid; }
+  #ficha .assin { display: flex; gap: 24px; margin-top: 30px; page-break-inside: avoid; }
+  #ficha .assin div { flex: 1; text-align: center; font-size: 9pt; border-top: 1px solid #333; padding-top: 3px; }
+  #ficha .rodape { font-size: 8pt; margin-top: 12px; color: #444; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="org"><a href="index.html" style="color:#33548C;text-decoration:none">&larr; Voltar ao site da GPMA</a> · SES/SRSLE/DIRAPS/GPMA/NCAIS</div>
+  <h1>FICHA DE CADASTRO DE PROFISSIONAL NO CNES</h1>
+  <p class="sub">Atenção Primária à Saúde – Região de Saúde Leste</p>
+
+  <div class="aviso">
+    <strong>Como preencher</strong>
+    <ol>
+      <li>Preencha todos os campos que se aplicam ao seu caso. O que não se aplica sai no PDF como “NÃO SE APLICA”. Ficha incompleta é devolvida e atrasa a atualização do CNES.</li>
+      <li>Copie nome, CPF e CNS exatamente como estão nos documentos, sem abreviar.</li>
+      <li>Clique em <strong>Gerar PDF</strong> e, na janela que abrir, escolha <strong>Salvar como PDF</strong>.</li>
+      <li>Inclua o PDF no processo SEI como documento externo. A ficha deve ser assinada pelo profissional e/ou pela chefia imediata no SEI.</li>
+      <li>Envie o processo ao SRSLE/DIRAPS/GPMA/NCAIS assim que a movimentação for definida, de preferência antes do fechamento da competência do SCNES.</li>
+    </ol>
+    <div style="margin-top:6px">Os dados ficam só no seu computador: nada é enviado pela internet. Campos com <span class="req">*</span> são obrigatórios. CPF, CNS e CNES aceitam só números; a matrícula aceita números e X no final; nos campos de texto, os acentos e o ç são retirados automaticamente.</div>
+  </div>
+
+  <form id="form" novalidate>
+
+    <fieldset>
+      <legend>1. Identificação do profissional</legend>
+      <div class="grid">
+        <div class="campo full"><label>Nome completo <span class="req">*</span><span class="hint">Igual ao CPF, sem abreviações. Ex.: MARIA APARECIDA DOS SANTOS SILVA</span></label><input type="text" name="nome" required></div>
+        <div class="campo"><label>CPF <span class="req">*</span><span class="hint">Digite somente números</span></label><input type="text" name="cpf" class="num" inputmode="numeric" maxlength="11" minlength="11" required pattern="\d{11}"></div>
+        <div class="campo"><label>CNS – Cartão Nacional de Saúde <span class="req">*</span><span class="hint">Somente números. Consulte no app Meu SUS Digital.</span></label><input type="text" name="cns" class="num" inputmode="numeric" maxlength="15" required pattern="\d{15}"></div>
+        <div class="campo"><label>Matrícula SES-DF<span class="hint">Digite somente números</span></label><input type="text" name="matricula" class="mat" maxlength="8" pattern="\d{7}[\dX]"></div>
+        <div class="campo"><label>Data de nascimento <span class="req">*</span></label><input type="date" name="nascimento" required></div>
+        <div class="campo"><label>Município de nascimento <span class="req">*</span><span class="hint">Ex.: Formosa</span></label><input type="text" name="mun_nasc" required></div>
+        <div class="campo"><label>UF de nascimento <span class="req">*</span></label><select name="uf_nasc" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Categoria, cargo e registro profissional</legend>
+      <p class="nota">A categoria define o código de ocupação (CBO) no CNES. Quem escolhe o CBO é o NCAIS, conforme o Manual SCNES; você só informa a categoria e a função que exerce.</p>
+      <div class="grid">
+        <div class="campo"><label>Categoria profissional <span class="req">*</span><span class="hint">Ex.: médico, enfermeiro, técnico de enfermagem, farmacêutico</span></label><input type="text" name="categoria" required></div>
+        <div class="campo"><label>Cargo SES-DF<span class="hint">Ex.: Enfermeiro</span></label><input type="text" name="cargo"></div>
+        <div class="campo"><label>Especialidade (se houver)<span class="hint">Ex.: Medicina de Família e Comunidade</span></label><input type="text" name="especialidade"></div>
+        <div class="campo"><label>Função que vai exercer <span class="req">*</span><span class="hint">Ex.: enfermeira da eSF; RT de enfermagem; gerente; sala de vacina</span></label><input type="text" name="funcao" required></div>
+        <div class="campo"><label>Conselho de classe <span class="req">*</span><span class="hint">Se a categoria não tiver conselho, escolha "Não se aplica"</span></label><select name="conselho" required><option value="">Selecione</option><option value="CRM">CRM – Medicina</option><option value="COREN">COREN – Enfermagem</option><option value="CRO">CRO – Odontologia</option><option value="CRF">CRF – Farmácia</option><option value="CREFITO">CREFITO – Fisioterapia e Terapia Ocupacional</option><option value="CRN">CRN – Nutrição</option><option value="CRP">CRP – Psicologia</option><option value="CRESS">CRESS – Serviço Social</option><option value="CREF">CREF – Educação Física</option><option value="CRFa">CRFa – Fonoaudiologia</option><option value="CRBM">CRBM – Biomedicina</option><option value="CRBio">CRBio – Biologia</option><option value="CRMV">CRMV – Medicina Veterinária</option><option value="Outro">Outro</option><option value="NAO SE APLICA">Não se aplica (categoria sem conselho)</option></select></div>
+        <div class="campo cond" id="c-conselho-outro"><label>Qual conselho? <span class="req">*</span></label><input type="text" name="conselho_outro"></div>
+        <div class="campo cond" id="c-conselho-num"><label>Número no conselho <span class="req">*</span><span class="hint">Digite somente números</span></label><input type="text" name="conselho_num" class="num" inputmode="numeric" maxlength="10"></div>
+        <div class="campo cond" id="c-conselho-uf"><label>UF do conselho <span class="req">*</span></label><select name="uf_conselho"><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+        <div class="campo"><label>Carga horária semanal<span class="hint">Ex.: 40h</span></label><input type="text" name="ch_cargo"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Para onde vai (lotação de destino)</legend>
+      <p class="nota">É o local e a equipe onde o profissional vai atuar de fato. O CNES deve mostrar a realidade.</p>
+      <div class="grid">
+        <div class="campo"><label>Estabelecimento de destino <span class="req">*</span><span class="hint">Ex.: UBS 2 ITAPOA</span></label><input type="text" name="destino" required></div>
+        <div class="campo"><label>CNES de destino <span class="req">*</span><span class="hint">7 números</span></label><input type="text" name="cnes_destino" class="num" inputmode="numeric" maxlength="7" required pattern="\d{7}"></div>
+        <div class="campo"><label>Data de início no destino <span class="req">*</span></label><input type="date" name="inicio" required></div>
+        <div class="campo full"><label>Equipe ou serviço de destino <span class="req">*</span></label>
+          <div class="opcoes" data-radio="equipe_tipo">
+            <label><input type="radio" name="equipe_tipo" value="eSF – Saúde da Família" required> eSF – Saúde da Família</label>
+            <label><input type="radio" name="equipe_tipo" value="eSB – Saúde Bucal"> eSB – Saúde Bucal</label>
+            <label><input type="radio" name="equipe_tipo" value="eMulti"> eMulti</label>
+            <label><input type="radio" name="equipe_tipo" value="eCR – Consultório na Rua"> eCR – Consultório na Rua</label>
+            <label><input type="radio" name="equipe_tipo" value="eAPP – Prisional"> eAPP – Prisional</label>
+            <label><input type="radio" name="equipe_tipo" value="Sala de vacina"> Sala de vacina</label>
+            <label><input type="radio" name="equipe_tipo" value="Farmácia"> Farmácia</label>
+            <label><input type="radio" name="equipe_tipo" value="Coleta de exames"> Coleta de exames</label>
+            <label><input type="radio" name="equipe_tipo" value="Gerência"> Gerência</label>
+            <label><input type="radio" name="equipe_tipo" value="Apoio administrativo"> Apoio administrativo</label>
+            <label><input type="radio" name="equipe_tipo" value="Outro"> Outro</label>
+          </div>
+        </div>
+        <div class="campo cond" id="c-equipe-outro"><label>Qual? <span class="req">*</span></label><input type="text" name="equipe_outro"></div>
+        <div class="campo full"><label>Nome e INE da equipe (se houver)<span class="hint">Ex.: ESF EQ 03 AZUL – INE 00001987654. Peça o INE ao gerente da UBS.</span></label><input type="text" name="equipe_ine"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Vínculo e carga horária</legend>
+      <p class="nota">Informe a carga horária que será cumprida NA UBS de destino, já descontadas reduções.</p>
+      <div class="campo"><label>Tipo de vínculo <span class="req">*</span></label>
+        <div class="opcoes" data-radio="vinculo">
+          <label><input type="radio" name="vinculo" value="Servidor efetivo SES-DF (estatutário)" required> Servidor efetivo SES-DF (estatutário)</label>
+          <label><input type="radio" name="vinculo" value="Contrato temporário"> Contrato temporário</label>
+          <label><input type="radio" name="vinculo" value="Residente"> Residente</label>
+          <label><input type="radio" name="vinculo" value="Programa Mais Médicos / Médicos pelo Brasil"> Programa Mais Médicos / Médicos pelo Brasil</label>
+          <label><input type="radio" name="vinculo" value="Voluntário"> Voluntário</label>
+          <label><input type="radio" name="vinculo" value="Treinamento em serviço"> Treinamento em serviço</label>
+          <label><input type="radio" name="vinculo" value="Estagiário / interno"> Estagiário / interno</label>
+          <label><input type="radio" name="vinculo" value="Cedido de outro órgão"> Cedido de outro órgão</label>
+          <label><input type="radio" name="vinculo" value="Professor"> Professor</label>
+          <label><input type="radio" name="vinculo" value="Outro"> Outro</label>
+        </div>
+      </div>
+      <div class="campo cond" id="c-vinculo-outro"><label>Qual vínculo? <span class="req">*</span></label><input type="text" name="vinculo_outro"></div>
+
+      <div class="grid">
+        <div class="campo"><label>Carga horária contratual (semanal) <span class="req">*</span><span class="hint">A do contrato ou da portaria de nomeação</span></label>
+          <div class="opcoes" data-radio="ch_contrato">
+            <label><input type="radio" name="ch_contrato" value="20h" required> 20h</label>
+            <label><input type="radio" name="ch_contrato" value="30h"> 30h</label>
+            <label><input type="radio" name="ch_contrato" value="40h"> 40h</label>
+            <label><input type="radio" name="ch_contrato" value="44h"> 44h (Mais Médicos)</label>
+            <label><input type="radio" name="ch_contrato" value="Outra"> Outra</label>
+          </div></div>
+        <div class="campo cond" id="c-ch-contrato"><label>Outra CH contratual (horas) <span class="req">*</span></label><input type="number" name="ch_contrato_outra" min="1" max="60"></div>
+        <div class="campo full"></div>
+        <div class="campo"><label>Carga horária que vai cumprir NA UBS de destino <span class="req">*</span><span class="hint">eSF e eSB exigem CH integral na equipe (ex.: 40h). Mais Médicos: 36h na UBS, porque 8h são de estudo.</span></label>
+          <div class="opcoes" data-radio="ch_ubs">
+            <label><input type="radio" name="ch_ubs" value="20h" required> 20h</label>
+            <label><input type="radio" name="ch_ubs" value="30h"> 30h</label>
+            <label><input type="radio" name="ch_ubs" value="40h"> 40h</label>
+            <label><input type="radio" name="ch_ubs" value="36h"> 36h (Mais Médicos)</label>
+            <label><input type="radio" name="ch_ubs" value="Outra"> Outra</label>
+          </div></div>
+        <div class="campo cond" id="c-ch-ubs"><label>Outra CH na UBS (horas) <span class="req">*</span></label><input type="number" name="ch_ubs_outra" min="1" max="60"></div>
+      </div>
+
+      <div class="campo"><label>Tem redução de carga horária ou horário especial? <span class="req">*</span><span class="hint">Ex.: horário especial por estudante; redução para cuidar de dependente. Informe também se o profissional voltará à CH cheia.</span></label>
+        <div class="opcoes" data-radio="reducao">
+          <label><input type="radio" name="reducao" value="Não" required> Não</label>
+          <label><input type="radio" name="reducao" value="Sim"> Sim</label>
+        </div></div>
+      <div class="caixa cond" id="c-reducao">
+        <div class="grid">
+          <div class="campo"><label>CH efetiva (horas) <span class="req">*</span><span class="hint">Carga horária que você vai efetivamente cumprir na UBS por semana, já com a redução. Ex.: 30</span></label><input type="number" name="red_ch" min="1" max="60"></div>
+          <div class="campo"><label>Motivo <span class="req">*</span></label><input type="text" name="red_motivo"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="red_inicio"></div>
+          <div class="campo"><label>Fim (se houver)</label><input type="date" name="red_fim"></div>
+          <div class="campo full"><label>Voltará à CH cheia?</label><input type="text" name="red_volta" placeholder="Ex.: sim, ao fim do período"></div>
+        </div>
+      </div>
+
+      <div class="campo"><label>Tem outro vínculo ativo no CNES (outra UBS, hospital, rede privada)? <span class="req">*</span><span class="hint">Isso evita duplicidade em eSF/eSB, que suspende o repasse federal após 2 competências, e a soma acima de 60h semanais em equipes da APS custeadas pelo MS (também suspende o repasse).</span></label>
+        <div class="opcoes" data-radio="outro_vinculo">
+          <label><input type="radio" name="outro_vinculo" value="Não" required> Não</label>
+          <label><input type="radio" name="outro_vinculo" value="Sim"> Sim</label>
+        </div></div>
+      <div class="caixa cond" id="c-outro-vinculo">
+        <div class="grid">
+          <div class="campo full"><label>Estabelecimento <span class="req">*</span></label><input type="text" name="ov_estab"></div>
+          <div class="campo"><label>CNES <span class="req">*</span></label><input type="text" name="ov_cnes" class="num" inputmode="numeric" maxlength="7" pattern="\d{7}"></div>
+          <div class="campo"><label>CH (horas) <span class="req">*</span></label><input type="number" name="ov_ch" min="1" max="60"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Situações especiais (preencha só se for o seu caso)</legend>
+      <div class="campo"><label>Marque o que se aplica</label>
+        <div class="opcoes">
+          <label><input type="checkbox" name="sit_residente"> Residente</label>
+          <label><input type="checkbox" name="sit_estagio"> Estagiário / interno</label>
+          <label><input type="checkbox" name="sit_mm"> Mais Médicos / Médicos pelo Brasil</label>
+          <label><input type="checkbox" name="sit_tpd"> TPD – Trabalho em Período Definido</label>
+          <label><input type="checkbox" name="sit_prof"> Professor</label>
+        </div></div>
+
+      <div class="caixa cond" id="c-residente"><h4>Residente</h4>
+        <div class="grid">
+          <div class="campo"><label>Instituição <span class="req">*</span></label><input type="text" name="res_inst"></div>
+          <div class="campo"><label>Programa de residência <span class="req">*</span></label><input type="text" name="res_programa"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="res_inicio"></div>
+          <div class="campo"><label>Fim <span class="req">*</span></label><input type="date" name="res_fim"></div>
+          <div class="campo"><label>Preceptor(a) <span class="req">*</span></label><input type="text" name="res_preceptor"></div>
+          <div class="campo"><label>Equipe da residência <span class="req">*</span></label><input type="text" name="res_equipe"></div>
+        </div>
+        <p class="nota">Médico residente em MFC: cadastrado com 40h na eSF (Portaria SES-DF nº 928/2021).</p>
+      </div>
+
+      <div class="caixa cond" id="c-estagio"><h4>Estagiário / interno</h4>
+        <div class="grid">
+          <div class="campo"><label>Instituição de ensino <span class="req">*</span></label><input type="text" name="est_inst"></div>
+          <div class="campo"><label>Curso <span class="req">*</span></label><input type="text" name="est_curso"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="est_inicio"></div>
+          <div class="campo"><label>Fim <span class="req">*</span></label><input type="date" name="est_fim"></div>
+          <div class="campo full"><label>Preceptor(a)/Supervisor(a) da SES-DF <span class="req">*</span></label><input type="text" name="est_preceptor"></div>
+        </div>
+      </div>
+
+      <div class="caixa cond" id="c-mm"><h4>Mais Médicos / Médicos pelo Brasil</h4>
+        <div class="grid">
+          <div class="campo"><label>Programa <span class="req">*</span></label>
+            <div class="opcoes" data-radio="mm_programa">
+              <label><input type="radio" name="mm_programa" value="Mais Médicos"> Mais Médicos</label>
+              <label><input type="radio" name="mm_programa" value="Médicos pelo Brasil"> Médicos pelo Brasil</label>
+            </div></div>
+          <div class="campo"><label>Ciclo/edital <span class="req">*</span></label><input type="text" name="mm_ciclo"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="mm_inicio"></div>
+        </div>
+      </div>
+
+      <div class="caixa cond" id="c-prof"><h4>Professor</h4>
+        <div class="grid">
+          <div class="campo"><label>Instituição de ensino <span class="req">*</span></label><input type="text" name="prof_inst"></div>
+          <div class="campo"><label>Curso <span class="req">*</span></label><input type="text" name="prof_curso"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="prof_inicio"></div>
+          <div class="campo"><label>Fim <span class="req">*</span></label><input type="date" name="prof_fim"></div>
+        </div>
+      </div>
+
+      <div class="caixa cond" id="c-tpd"><h4>TPD – Trabalho em Período Definido</h4>
+        <div class="grid">
+          <div class="campo"><label>UBS onde fará o TPD <span class="req">*</span></label><input type="text" name="tpd_ubs"></div>
+          <div class="campo"><label>CNES <span class="req">*</span></label><input type="text" name="tpd_cnes" class="num" inputmode="numeric" maxlength="7" pattern="\d{7}"></div>
+          <div class="campo"><label>CH semanal do TPD (horas) <span class="req">*</span></label><input type="number" name="tpd_ch" min="1" max="60"></div>
+          <div class="campo"></div>
+          <div class="campo"><label>Início <span class="req">*</span></label><input type="date" name="tpd_inicio"></div>
+          <div class="campo"><label>Fim <span class="req">*</span></label><input type="date" name="tpd_fim"></div>
+        </div>
+        <p class="nota">O TPD gera um vínculo à parte no CNES da UBS onde é realizado. Avise também quando o TPD terminar.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Contato</legend>
+      <div class="grid">
+        <div class="campo"><label>E-mail <span class="req">*</span><span class="hint">Use um e-mail que você lê</span></label><input type="email" name="email" required></div>
+        <div class="campo"><label>Telefone com DDD <span class="req">*</span><span class="hint">Digite somente números</span></label><input type="tel" name="telefone" inputmode="numeric" maxlength="15" required pattern="\(\d{2}\) \d{4,5}-\d{4}"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Declaração</legend>
+      <label style="font-weight:normal;display:flex;gap:8px;align-items:flex-start">
+        <input type="checkbox" name="declaro" required style="margin-top:3px">
+        <span>Declaro que as informações acima são verdadeiras e correspondem à minha atuação no estabelecimento e na equipe indicados. Comprometo-me a comunicar à chefia imediata qualquer alteração de lotação, carga horária, afastamento ou desligamento. <span class="req">*</span></span>
+      </label>
+    </fieldset>
+
+    <div class="acoes">
+      <button type="submit">Gerar PDF</button>
+      <button type="button" class="sec" id="limpar">Limpar</button>
+    </div>
+    <div id="erro">Faltam campos obrigatórios. Eles estão marcados em vermelho.</div>
+  </form>
+</div>
+
+<div id="ficha"></div>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var NSA = 'NÃO SE APLICA';
+  function el(n) { return form.elements[n]; }
+  function val(n) {
+    var e = el(n); if (!e) return '';
+    if (e.type === 'checkbox') return e.checked;
+    if (e.length !== undefined && e.tagName !== 'SELECT') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; }
+    return (e.value || '').trim();
+  }
+  function data(n) { var v = val(n); if (!v) return ''; var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function periodo(a, b) { return data(a) + ' a ' + data(b); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mostra(id, on) {
+    var box = document.getElementById(id); box.style.display = on ? 'block' : 'none';
+    box.querySelectorAll('input, select').forEach(function (i) {
+      var obrig = i.closest('.campo') && i.closest('.campo').querySelector('.req');
+      if (i.type === 'radio') { i.required = on && i === box.querySelector('input[name="' + i.name + '"]'); }
+      else i.required = on && !!obrig;
+    });
+  }
+  function condicoes() {
+    // regras entre o tipo de vínculo e as situações especiais
+    var sits = ['sit_residente', 'sit_estagio', 'sit_mm', 'sit_prof', 'sit_tpd'];
+    var vinc = val('vinculo'), unica = null, bloqueadas = [];
+    if (vinc === 'Residente') unica = 'sit_residente';
+    else if (vinc === 'Estagiário / interno') unica = 'sit_estagio';
+    else if (vinc.indexOf('Mais Médicos') >= 0) unica = 'sit_mm';
+    else if (vinc === 'Professor') unica = 'sit_prof';
+    else if (vinc === 'Servidor efetivo SES-DF (estatutário)') bloqueadas = ['sit_residente', 'sit_estagio', 'sit_mm', 'sit_prof'];
+    else if (['Contrato temporário', 'Cedido de outro órgão', 'Voluntário', 'Treinamento em serviço'].indexOf(vinc) >= 0) bloqueadas = sits.slice();
+    if (unica) bloqueadas = sits.filter(function (n) { return n !== unica; });
+    sits.forEach(function (n) {
+      var c = el(n), bloq = bloqueadas.indexOf(n) >= 0, fixa = n === unica;
+      if (bloq || (c.dataset.fixa && !fixa)) c.checked = false;
+      if (fixa) c.checked = true;
+      c.dataset.fixa = fixa ? '1' : '';
+      c.disabled = bloq || fixa;
+      c.parentNode.style.opacity = bloq ? '0.4' : '';
+      c.parentNode.title = bloq ? 'Não se aplica ao tipo de vínculo marcado' : (fixa ? 'Marcado pelo tipo de vínculo' : '');
+    });
+    mostra('c-equipe-outro', val('equipe_tipo') === 'Outro');
+    mostra('c-vinculo-outro', val('vinculo') === 'Outro');
+    mostra('c-ch-contrato', val('ch_contrato') === 'Outra');
+    mostra('c-ch-ubs', val('ch_ubs') === 'Outra');
+    mostra('c-reducao', val('reducao') === 'Sim');
+    mostra('c-outro-vinculo', val('outro_vinculo') === 'Sim');
+    mostra('c-residente', val('sit_residente'));
+    mostra('c-estagio', val('sit_estagio'));
+    mostra('c-mm', val('sit_mm'));
+    var temCons = val('conselho') && val('conselho') !== 'NAO SE APLICA';
+    mostra('c-conselho-outro', val('conselho') === 'Outro');
+    mostra('c-conselho-num', temCons);
+    mostra('c-conselho-uf', temCons);
+    mostra('c-tpd', val('sit_tpd'));
+    mostra('c-prof', val('sit_prof'));
+    // ao escolher o vínculo, sugere a situação especial correspondente
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'vinculo' && e.target.value.indexOf('Mais Médicos') >= 0) {
+      form.querySelector('[name=ch_contrato][value="44h"]').checked = true;
+      form.querySelector('[name=ch_ubs][value="36h"]').checked = true;
+    }
+    condicoes();
+  });
+  condicoes();
+
+  // CPF, CNS, matrícula e CNES: só números. Campos de texto: sem acento.
+  form.addEventListener('input', function (e) {
+    var i = e.target, v = i.value, nv = v;
+    if (i.name === 'telefone') {
+      var d = v.replace(/\D/g, '').slice(0, 11);
+      nv = d.length <= 2 ? (d ? '(' + d : '') : '(' + d.slice(0, 2) + ') ' + (d.length <= 6 ? d.slice(2) : d.length <= 10 ? d.slice(2, 6) + '-' + d.slice(6) : d.slice(2, 7) + '-' + d.slice(7));
+      if (nv !== v) i.value = nv; return;
+    }
+    if (i.classList.contains('num')) nv = v.replace(/\D/g, '');
+    else if (i.classList.contains('mat')) { nv = v.toUpperCase().replace(/[^0-9X]/g, ''); nv = nv.replace(/X(?=.)/g, ''); }
+    else if (i.type === 'text') nv = v.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (nv !== v) { var pos = i.selectionStart - (v.length - nv.length); i.value = nv; try { i.setSelectionRange(pos, pos); } catch (x) {} }
+  });
+  function padMat() { var m = el('matricula'); if (m.value.length === 7) m.value = '0' + m.value; }
+  el('matricula').addEventListener('blur', padMat);
+  function semAcento(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  function ou(v) { return v ? v : NSA; }
+  function linhas(pares) {
+    return '<table>' + pares.map(function (p) { return '<tr><td class="k">' + p[0] + '</td><td>' + esc(ou(p[1])) + '</td></tr>'; }).join('') + '</table>';
+  }
+  function ch(n) { var v = val(n); return v === 'Outra' ? val(n + '_outra') + 'h' : v; }
+
+  function montaFicha() {
+    var equipe = val('equipe_tipo') === 'Outro' ? 'Outro: ' + val('equipe_outro') : val('equipe_tipo');
+    var vinc = val('vinculo') === 'Outro' ? 'Outro: ' + val('vinculo_outro') : val('vinculo');
+    var red = val('reducao') === 'Sim'
+      ? 'Sim. CH efetiva: ' + val('red_ch') + 'h. Motivo: ' + val('red_motivo') + (val('red_fim') ? '. Período: ' + periodo('red_inicio', 'red_fim') : '. A partir de: ' + data('red_inicio') + ' (sem data de fim)') + (val('red_volta') ? '. Volta à CH cheia: ' + val('red_volta') : '')
+      : 'Não';
+    var ov = val('outro_vinculo') === 'Sim'
+      ? 'Sim. Estabelecimento: ' + val('ov_estab') + '. CNES: ' + val('ov_cnes') + '. CH: ' + val('ov_ch') + 'h'
+      : 'Não';
+    var h = '<div class="org">Governo do Distrito Federal · Secretaria de Estado de Saúde · SES/SRSLE/DIRAPS/GPMA/NCAIS</div>' +
+      '<h2>FICHA DE CADASTRO DE PROFISSIONAL NO CNES</h2><div class="sub">Atenção Primária à Saúde – Região de Saúde Leste</div>' +
+      '<div class="bloco">1. Identificação do profissional</div>' + linhas([['Nome completo', val('nome').toUpperCase()], ['CPF', val('cpf')], ['CNS – Cartão Nacional de Saúde', val('cns')], ['Matrícula SES-DF', val('matricula')], ['Data de nascimento', data('nascimento')], ['Município de nascimento', val('mun_nasc')], ['UF de nascimento', val('uf_nasc')]]) +
+      '<div class="bloco">2. Categoria, cargo e registro profissional</div>' + linhas([['Categoria profissional', val('categoria')], ['Cargo SES-DF', val('cargo')], ['Especialidade', val('especialidade')], ['Função que vai exercer', val('funcao')], ['Conselho de classe', val('conselho') === 'Outro' ? 'Outro: ' + val('conselho_outro') : val('conselho') === 'NAO SE APLICA' ? '' : val('conselho')], ['Número no conselho', val('conselho') === 'NAO SE APLICA' ? '' : val('conselho_num')], ['UF do conselho', val('conselho') === 'NAO SE APLICA' ? '' : val('uf_conselho')], ['Carga horária semanal', val('ch_cargo')]]) +
+      '<div class="bloco">3. Lotação de destino</div>' + linhas([['Estabelecimento de destino', val('destino')], ['CNES de destino', val('cnes_destino')], ['Data de início no destino', data('inicio')], ['Equipe ou serviço de destino', equipe], ['Nome e INE da equipe', val('equipe_ine')]]) +
+      '<div class="bloco">4. Vínculo e carga horária</div>' + linhas([['Tipo de vínculo', vinc], ['Carga horária contratual (semanal)', ch('ch_contrato')], ['Carga horária que vai cumprir na UBS de destino', ch('ch_ubs')], ['Redução de CH ou horário especial', red], ['Outro vínculo ativo no CNES', ov]]) +
+      '<div class="bloco">5. Situações especiais</div>' + linhas([
+        ['Residente', val('sit_residente') ? 'Instituição: ' + val('res_inst') + '. Programa: ' + val('res_programa') + '. Período: ' + periodo('res_inicio', 'res_fim') + '. Preceptor(a): ' + val('res_preceptor') + '. Equipe: ' + val('res_equipe') : ''],
+        ['Estagiário / interno', val('sit_estagio') ? 'Instituição: ' + val('est_inst') + '. Curso: ' + val('est_curso') + '. Período: ' + periodo('est_inicio', 'est_fim') + '. Preceptor(a)/Supervisor(a) da SES-DF: ' + val('est_preceptor') : ''],
+        ['Mais Médicos / Médicos pelo Brasil', val('sit_mm') ? 'Programa: ' + val('mm_programa') + '. Ciclo/edital: ' + val('mm_ciclo') + '. Início: ' + data('mm_inicio') : ''],
+        ['TPD – Trabalho em Período Definido', val('sit_tpd') ? 'UBS: ' + val('tpd_ubs') + '. CNES: ' + val('tpd_cnes') + '. CH semanal: ' + val('tpd_ch') + 'h. Período: ' + periodo('tpd_inicio', 'tpd_fim') : ''],
+        ['Professor', val('sit_prof') ? 'Instituição de ensino: ' + val('prof_inst') + '. Curso: ' + val('prof_curso') + '. Período: ' + periodo('prof_inicio', 'prof_fim') : '']]) +
+      '<div class="bloco">6. Contato</div>' + linhas([['E-mail', val('email')], ['Telefone com DDD', val('telefone')]]) +
+      '<div class="bloco">7. Declaração e assinaturas</div>' +
+      '<div class="decl">Declaro que as informações acima são verdadeiras e correspondem à minha atuação no estabelecimento e na equipe indicados. Comprometo-me a comunicar à chefia imediata qualquer alteração de lotação, carga horária, afastamento ou desligamento.</div>' +
+      '<div class="assin"><div>' + esc(val('nome').toUpperCase()) + '<br>Profissional</div><div>Chefia imediata<br>(gerente/supervisor da UBS)</div></div>' +
+      '<div class="rodape">Após preenchimento COMPLETO e assinaturas, enviar o processo ao SRSLE/DIRAPS/GPMA/NCAIS. Referência: Manual de Cadastro no SCNES da APS – SES-DF, Versão 2/2026, cap. 7.</div>';
+    document.getElementById('ficha').innerHTML = h;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelectorAll('input.num').forEach(function (i) { i.value = i.value.replace(/\D/g, ''); });
+    padMat();
+    form.querySelectorAll('input[type=text]:not(.num)').forEach(function (i) { i.value = semAcento(i.value); });
+    form.querySelectorAll('input').forEach(function (i) { i.classList.add('tocado'); });
+    document.querySelectorAll('.grupo-erro').forEach(function (g) { g.classList.remove('grupo-erro'); });
+    if (!form.checkValidity()) {
+      form.querySelectorAll('input[type=radio]:invalid').forEach(function (r) { var g = r.closest('.opcoes'); if (g) g.classList.add('grupo-erro'); });
+      document.getElementById('erro').style.display = 'block';
+      var primeiro = form.querySelector(':invalid'); if (primeiro) { primeiro.scrollIntoView({ block: 'center' }); primeiro.focus(); }
+      return;
+    }
+    document.getElementById('erro').style.display = 'none';
+    document.title = 'Ficha de Cadastro CNES - ' + val('nome').toUpperCase();
+    montaFicha();
+    window.print();
+  });
+
+  document.getElementById('limpar').addEventListener('click', function () {
+    form.reset(); condicoes();
+    form.querySelectorAll('.tocado').forEach(function (i) { i.classList.remove('tocado'); });
+    document.querySelectorAll('.grupo-erro').forEach(function (g) { g.classList.remove('grupo-erro'); });
+    document.getElementById('erro').style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>

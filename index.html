@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPMA – Região de Saúde Leste</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2933; background: #f4f6f9; line-height: 1.55; }
+  a { color: #33548C; }
+  header { background: #33548C; color: #fff; }
+  .topo { max-width: 1040px; margin: 0 auto; padding: 22px 24px 18px; }
+  .topo small { opacity: .85; font-size: 13px; }
+  .topo h1 { margin: 4px 0 2px; font-size: 26px; }
+  .topo p { margin: 0; opacity: .9; }
+  nav { background: #284372; }
+  nav ul { max-width: 1040px; margin: 0 auto; padding: 0 16px; list-style: none; display: flex; flex-wrap: wrap; }
+  nav a { display: block; color: #fff; text-decoration: none; padding: 11px 12px; font-size: 14px; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 24px 40px; }
+  section { margin-top: 28px; }
+  h2 { font-size: 20px; color: #284372; border-bottom: 2px solid #d8e0ec; padding-bottom: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0 0 14px; font-size: 14px; flex: 1; }
+  .tag { display: inline-block; font-size: 12px; font-weight: bold; color: #284372; background: #e6edf7; border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; align-self: flex-start; }
+  .btn { display: inline-block; background: #33548C; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 5px; font-size: 14px; text-align: center; }
+  .btn.sec { background: #fff; color: #33548C; border: 1px solid #33548C; }
+  .linha { display: grid; grid-template-columns: 140px 1fr; gap: 0; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .linha div { padding: 12px 16px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+  .linha .dia { font-weight: bold; color: #284372; background: #f0f4fa; }
+  .aviso { background: #fff8e6; border-left: 4px solid #e0a800; padding: 12px 16px; border-radius: 4px; font-size: 14px; }
+  footer { background: #1f2f50; color: #c9d3e3; font-size: 13px; }
+  footer div { max-width: 1040px; margin: 0 auto; padding: 18px 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <small>Secretaria de Estado de Saúde do Distrito Federal · Região de Saúde Leste · SRSLE/DIRAPS</small>
+    <h1>GPMA</h1>
+    <p>Gerência de Planejamento, Monitoramento e Avaliação</p>
+  </div>
+</header>
+<nav>
+  <ul>
+    <li><a href="#gsap">Para as GSAP</a></li>
+    <li><a href="#prazos">Prazos do mês</a></li>
+    <li><a href="#ncais">NCAIS</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="gsap">
+    <h2>Para as GSAP: o que enviar e quando</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Chegada de profissional</span>
+        <h3>Ficha de Cadastro no CNES</h3>
+        <p>Todo profissional novo na UBS (nomeação, contrato, residente, estagiário, Mais Médicos, professor ou vindo de outra unidade) preenche a ficha. O botão gera o PDF, que é incluído no processo SEI.</p>
+        <a class="btn" href="ficha-cadastro.html">Preencher a ficha</a>
+      </div>
+      <div class="card">
+        <span class="tag">Mudança, saída ou correção</span>
+        <h3>Formulário de Mudanças</h3>
+        <p>Mudança de equipe ou UBS, alteração de carga horária, saída, aposentadoria, falecimento ou qualquer inconsistência encontrada na planilha de equipes. Use o modelo do formulário no SEI.</p>
+        <span class="btn sec">Modelo disponível no SEI</span>
+      </div>
+      <div class="card">
+        <span class="tag">Todo mês</span>
+        <h3>Conferência da planilha de equipes</h3>
+        <p>Cada GSAP confere a planilha das suas equipes até o dia 15. Encontrou algo errado ou que mudou? Informe no Formulário de Mudanças.</p>
+        <a class="btn sec" href="#prazos">Ver os prazos</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="prazos">
+    <h2>Prazos do mês</h2>
+    <div class="linha">
+      <div class="dia">Até o dia 15</div><div>As GSAP conferem a planilha de equipes e enviam pelo SEI os Formulários de Mudanças e as Fichas de Cadastro pendentes.</div>
+      <div class="dia">Dias 23 a 30</div><div>O NCAIS envia a base do CNES ao Ministério da Saúde.</div>
+      <div class="dia">Até o dia 30</div><div>As alterações feitas até o dia 30 entram na competência do mês. Depois disso, ficam para a competência seguinte.</div>
+    </div>
+    <p class="aviso" style="margin-top:14px"><strong>Por que o prazo importa:</strong> profissional cadastrado na equipe errada, ou que saiu e continua no CNES, gera inconsistência na base e pode causar glosa no repasse federal. Enviar até o dia 15 dá tempo de corrigir antes do fechamento da competência.</p>
+  </section>
+
+  <section id="ncais">
+    <h2>NCAIS – Núcleo de Captação e Análise de Informações do SUS</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Cadastro no CNES</h3>
+        <p>Inclusão, alteração e exclusão de profissionais e equipes da Atenção Primária da Região Leste no SCNES, conforme o Manual de Cadastro no SCNES da APS da SES-DF.</p>
+      </div>
+      <div class="card">
+        <h3>e-SUS APS</h3>
+        <p>Atualização dos profissionais no PEC e-SUS APS e na base local, com orientação de acesso pelo gov.br.</p>
+      </div>
+      <div class="card">
+        <h3>Planilha de equipes</h3>
+        <p>Acompanhamento da composição das equipes de cada UBS (eSF, eSB, eMulti e demais) e da carga horária exigida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Processos e documentos: pelo SEI, para a unidade <strong>SES/SRSLE/DIRAPS/GPMA/NCAIS</strong>.</p>
+    <p class="aviso"><strong>Proteção de dados:</strong> a Ficha de Cadastro funciona só no seu navegador. Nada do que você digita é enviado pela internet nem fica salvo neste site. Inclua o PDF no SEI como documento restrito ("Informação Pessoal") e apague a cópia do computador depois.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div>GPMA · DIRAPS · Superintendência da Região de Saúde Leste · Secretaria de Estado de Saúde do Distrito Federal</div>
+</footer>
+
+</body>
+</html>
